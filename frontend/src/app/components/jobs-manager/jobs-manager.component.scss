@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  position: relative;
+  padding: 4px 8px;
+  margin: 0 12px;
+
+  svg {
+    cursor: pointer;
+  }
+}
+
+.jobs-amount-badge {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 12px;
+  height: 12px;
+  top: 0;
+  left: -4px;
+  background-color: red;
+  padding: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+
+  p {
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  background-color: #2f2f2f;
+  box-shadow: 0 0 1px 1px #8f8f8f;
+  padding: 8px 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 500px;
+  z-index: 1;
+}
+
+.job-tile {
+  display: flex;
+  justify-content: space-between;
+}
+
+.job-metadata {
+  padding: 4px 12px;
+
+  &:not(&--no-hover) {
+    &:hover {
+      background-color: #8f8f8f;
+      cursor: pointer;
+    }
+  }
+}

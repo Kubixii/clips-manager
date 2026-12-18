@@ -1,0 +1,34 @@
+<form [formGroup]="form()" class="form">
+  @let controls = settings[selectedEditorMode()];
+  @for (control of controls; track control) {
+    <label class="control">
+      {{ control.label }}
+      @switch (control.type) {
+        @case (inputType.NUMBER) {
+          <input
+            type="number"
+            min="0"
+            [placeholder]="control.label"
+            [formControlName]="control.controlName"
+          />
+        }
+        @case (inputType.TEXT) {
+          <input
+            type="text"
+            [placeholder]="control.label"
+            [formControlName]="control.controlName"
+          />
+        }
+        @default {
+          <input
+            type="text"
+            [placeholder]="control.label"
+            [formControlName]="control.controlName"
+          />
+        }
+      }
+    </label>
+  }
+</form>
+
+<button (click)="save()" class="save-button">SAVE</button>

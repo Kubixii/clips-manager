@@ -1,0 +1,85 @@
+@use 'colors' as colors;
+
+@mixin app-button() {
+  .app-button {
+    padding: 10px 24px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    border-radius: 25px;
+    width: fit-content;
+  }
+
+  .app-button-primary {
+    color: colors.$app-color-text;
+    font-size: 1em;
+    font-weight: 600;
+    background-color: colors.$app-color-primary;
+
+    &:active {
+      background-color: colors.$app-color-secondary;
+    }
+
+    &:disabled {
+      cursor: default;
+      background-color: colors.$app-color-disabled-primary;
+    }
+  }
+
+  .app-button-primary--danger {
+    color: colors.$app-color-text;
+    font-size: 1em;
+    font-weight: 600;
+    background-color: colors.$app-color-danger;
+
+    &:active {
+      background-color: colors.$app-color-danger-secondary;
+    }
+
+    &:disabled {
+      cursor: default;
+      background-color: colors.$app-color-disabled-primary;
+    }
+  }
+
+  .app-button-text {
+    color: colors.$app-color-primary;
+    font-size: 16px;
+    font-weight: 600;
+
+    &:active {
+      color: colors.$app-color-secondary;
+    }
+
+    &:disabled {
+      cursor: default;
+      color: colors.$app-color-disabled-primary;
+    }
+  }
+
+  .app-button-text--danger {
+    color: colors.$app-color-danger;
+    font-size: 16px;
+    font-weight: 600;
+
+    &:active {
+      color: colors.$app-color-danger-secondary;
+    }
+
+    &:disabled {
+      cursor: default;
+      color: colors.$app-color-disabled-primary;
+    }
+  }
+
+  .app-button-icon {
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    padding: 4px;
+
+    &:active {
+      color: colors.$app-color-secondary;
+    }
+  }
+}

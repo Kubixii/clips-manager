@@ -1,0 +1,9 @@
+@for (mode of modes; track mode.type) {
+  <div
+    class="mode-button"
+    [class.mode-button--selected]="mode.type === selectedMode()"
+    (click)="changeMode(mode.type)"
+  >
+    <p>{{ mode.label }}</p>
+  </div>
+}

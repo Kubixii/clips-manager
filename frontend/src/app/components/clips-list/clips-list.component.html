@@ -1,0 +1,18 @@
+<div class="clips-tabs">
+  @for (tab of clipTypes; track tab.type) {
+    <div
+      class="clip-tab"
+      [routerLink]="['/list', tab.type]"
+      [class.clip-tab--active]="tab.type === selectedTab()"
+    >
+      {{ tab.label }}
+    </div>
+  }
+</div>
+<div class="clips-list">
+  @for (clip of clips(); track clip.hash) {
+    <cm-clip-card [clip]="clip" />
+  } @empty {
+    <p>No clips of that type</p>
+  }
+</div>

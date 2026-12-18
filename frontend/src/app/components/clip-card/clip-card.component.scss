@@ -1,0 +1,41 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  max-width: 335px;
+  padding: 8px 12px;
+  box-shadow: 0 0 1px 1px #bfbfbf;
+  border-radius: 4px;
+  transition: border-radius 0.1s linear;
+
+  &:hover {
+    cursor: pointer;
+    border-radius: 8px;
+    background-color: #bfbfbff0;
+  }
+}
+
+.thumbnail {
+  width: 100%;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.created-at {
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.metadata,
+.filename {
+  word-break: break-all;
+}

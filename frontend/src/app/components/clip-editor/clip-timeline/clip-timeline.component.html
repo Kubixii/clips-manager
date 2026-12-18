@@ -1,0 +1,42 @@
+@let trimMarkersVisible = hasTrimMarkers();
+<div class="timeline-container">
+  <div class="timeline-meta">
+    <span>{{ formatTime(editor.startAt() ?? 0) }}</span>
+    <span>{{ formatTime(editor.playbackTime()) }}</span>
+    <span>{{ formatTime(editor.endAt() ?? editor.duration()) }}</span>
+  </div>
+
+  <div #track class="track" (pointerdown)="onTrackPointerDown($event)">
+    @if (trimMarkersVisible) {
+      <div
+        class="selected-range"
+        [style.left.%]="editor.startPercent()"
+        [style.width.%]="rangeWidthPercent()"
+      ></div>
+
+      <button
+        type="button"
+        class="marker marker-start"
+        title="Start"
+        [style.left.%]="editor.startPercent()"
+        (pointerdown)="onMarkerPointerDown('start', $event)"
+      ></button>
+
+      <button
+        type="button"
+        class="marker marker-end"
+        title="Koniec"
+        [style.left.%]="editor.endPercent()"
+        (pointerdown)="onMarkerPointerDown('end', $event)"
+      ></button>
+    }
+
+    <button
+      type="button"
+      class="marker marker-playback"
+      title="Odtwarzanie"
+      [style.left.%]="editor.playbackPercent()"
+      (pointerdown)="onMarkerPointerDown('playback', $event)"
+    ></button>
+  </div>
+</div>

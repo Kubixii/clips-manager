@@ -1,0 +1,14 @@
+@if (context) {
+  <cm-modal [backdropDismiss]="false">
+    <cm-modal-content
+      [title]="context.job.data.filename"
+      [confirmButtonLabel]="'Cancel job'"
+      (dismiss)="instance.resolve()"
+      (confirm)="confirm()"
+    >
+      <ng-template #modalContent>
+        <p>Cancel job?</p>
+      </ng-template>
+    </cm-modal-content>
+  </cm-modal>
+}

@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  width: var(--modal-width);
+  background-color: #4f4f4f;
+  padding: 12px 16px;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 8px 24px;
+  margin-bottom: 12px;
+  border-bottom: solid #1f1f1f 1px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.app-button-icon {
+  & > img {
+    transform: scale(1.5);
+    display: block;
+  }
+}
+
+.content {
+  padding: 0 24px 12px;
+  max-height: 700px;
+  overflow-x: hidden;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 16px 0;
+  border-top: solid #1f1f1f 1px;
+  justify-content: end;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}

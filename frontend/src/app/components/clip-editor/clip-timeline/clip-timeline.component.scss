@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  margin: 12px 32px 0;
+}
+
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  user-select: none;
+}
+
+.timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #555;
+}
+
+.track {
+  position: relative;
+  height: 10px;
+  background: #e2e5ea;
+  cursor: pointer;
+  touch-action: none;
+  height: 25px;
+  height: 25px;
+}
+
+.selected-range {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: rgba(63, 81, 181, 0.35);
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 2px solid #ffffff;
+  cursor: grab;
+  touch-action: none;
+}
+
+.marker:active {
+  cursor: grabbing;
+}
+
+.marker-start {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #2e7d32;
+  z-index: 2;
+}
+
+.marker-end {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #c62828;
+  z-index: 2;
+}
+
+.marker-playback {
+  width: 16px;
+  height: 32px;
+  border-radius: 3px;
+  background: #ef6c00;
+  z-index: 3;
+}

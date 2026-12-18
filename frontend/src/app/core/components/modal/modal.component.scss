@@ -1,0 +1,72 @@
+:host {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--backdrop);
+
+  &.centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.modal-content {
+  display: flex;
+}
+
+.slide-in {
+  animation: slideIn 0.15s linear;
+}
+
+.slide-out-resolve {
+  animation: slideOutResolve 0.15s ease-in;
+}
+
+.slide-out-reject {
+  animation: slideOutReject 0.15s ease-in;
+}
+
+@keyframes grayOut {
+  from {
+    background-color: transparent;
+  }
+  to {
+    background-color: var(--backdrop);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(32px);
+    background-color: transparent;
+  }
+  to {
+    transform: translateY(0);
+    background-color: var(--background-color);
+  }
+}
+
+@keyframes slideOutResolve {
+  from {
+    transform: translateY(0);
+    background-color: var(--background-color);
+  }
+  to {
+    background-color: transparent;
+    transform: translateY(-32px);
+  }
+}
+
+@keyframes slideOutReject {
+  from {
+    transform: translateY(0);
+    background-color: var(--background-color);
+  }
+  to {
+    background-color: transparent;
+    transform: translateY(32px);
+  }
+}

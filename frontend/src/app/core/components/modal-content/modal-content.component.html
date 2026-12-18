@@ -1,0 +1,19 @@
+<div class="header">
+  <div class="title">{{ title() }}</div>
+  <div class="dismiss-button">
+    <button appButton class="app-button-icon" (click)="dismiss.emit()">X</button>
+  </div>
+</div>
+<div class="content">
+  <ng-container *ngTemplateOutlet="modalContent()"></ng-container>
+</div>
+<div class="footer">
+  <div class="buttons">
+    @if (hasDismiss()) {
+      <button appButton class="app-button-text" (click)="dismiss.emit()">Cancel</button>
+    }
+    <button appButton class="app-button-primary" (click)="confirm.emit()">
+      {{ confirmButtonLabel() }}
+    </button>
+  </div>
+</div>

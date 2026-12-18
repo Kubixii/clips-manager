@@ -1,0 +1,30 @@
+@if (context) {
+  <cm-modal [backdropDismiss]="false">
+    <cm-modal-content
+      [title]="context.job.data.filename"
+      [hasDismiss]="false"
+      [confirmButtonLabel]="'Close'"
+      (dismiss)="instance.resolve()"
+      (confirm)="instance.resolve()"
+    >
+      <ng-template #modalContent>
+        @let response = jobProgress();
+        <p><strong>OPERATION: </strong> {{ context.job.data.type }}</p>
+        <p><strong>CURRENT SECOND: </strong> {{ response?.currentSec }}</p>
+        <p><strong>ETA: </strong> {{ response?.etaSec | duration }}</p>
+        <p>
+          <strong>Estimated finish at: </strong>
+          {{ response?.estimatedFinishAt | date: 'HH:mm:ss' }}
+        </p>
+
+        @if (response?.percent) {
+          <p class="percent">{{ response?.percent }}%</p>
+        }
+
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar" [style.width.%]="response?.percent"></div>
+        </div>
+      </ng-template>
+    </cm-modal-content>
+  </cm-modal>
+}

@@ -1,0 +1,17 @@
+.main-content {
+  margin: 12px 12px 0;
+  display: grid;
+  grid-template-columns: 15% 1fr 15%;
+  gap: 24px;
+}
+
+.clip-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metadata {
+  display: flex;
+  justify-content: space-between;
+}

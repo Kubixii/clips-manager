@@ -1,0 +1,13 @@
+<div class="main-content">
+  <cm-editor-mode-selector />
+  <div class="clip-preview">
+    <div class="metadata">
+      <span>Clip file size: {{ clip()?.filesize | fileSize }}</span>
+      <span>Clip duration: {{ clip()?.length | duration }}</span>
+    </div>
+    <cm-clip-preview />
+  </div>
+  <cm-editor-mode-settings />
+</div>
+
+<cm-clip-timeline />

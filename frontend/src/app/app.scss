@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #2f2f2f;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  border-bottom: solid #bfbfbf 1px;
+
+  span {
+    text-transform: uppercase;
+    margin: 0 auto;
+    font-weight: 500;
+    font-size: 1.5em;
+  }
+}
+
+.go-back {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+  margin: 2px 12px;
+
+  :hover {
+    color: #a5dcd4;
+  }
+}

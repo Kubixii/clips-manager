@@ -1,0 +1,27 @@
+FROM node:20-alpine
+
+# Instalacja FFmpeg oraz su-exec (do zejścia z roota na UID/GID 1000 w CMD)
+RUN apk add --no-cache ffmpeg su-exec
+
+WORKDIR /app/backend
+
+# Instalacja zależności backendu
+COPY backend/package*.json ./
+RUN npm ci
+
+# Kopiujemy kod backendu oraz współdzielony katalog shared
+COPY backend/ .
+COPY shared/ /app/shared/
+
+# Tworzymy strukturę database oraz inicjalizujemy pliki JSON tylko jeśli nie istnieją lub są puste
+RUN mkdir -p /app/backend/database/jobs && \
+    if [ ! -s /app/backend/database/database.json ]; then printf '{"clips": []}\n' > /app/backend/database/database.json; fi && \
+    if [ ! -s /app/backend/database/jobs.json ]; then printf '{"jobs": []}\n' > /app/backend/database/jobs.json; fi
+
+EXPOSE 8000
+
+CMD mkdir -p /app/clips/trimmed /app/clips/compressed /app/backend/database/jobs && \
+    if [ ! -s /app/backend/database/database.json ]; then printf '{"clips": []}\n' > /app/backend/database/database.json; fi && \
+    if [ ! -s /app/backend/database/jobs.json ]; then printf '{"jobs": []}\n' > /app/backend/database/jobs.json; fi && \
+    chown -R 1000:1000 /app/clips /app/backend/database && \
+    su-exec 1000:1000 npx tsx src/app.ts

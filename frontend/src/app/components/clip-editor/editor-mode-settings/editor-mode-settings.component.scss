@@ -1,0 +1,62 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  input {
+    width: 100%;
+    max-width: 320px;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:placeholder {
+      background-color: #e2e8f0;
+    }
+
+    &:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #6366f1;
+    }
+  }
+}
+
+.save-button {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 16px;
+  font-size: 16px;
+  color: #1e293b;
+  background-color: #f1f9f7;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  cursor: pointer;
+
+  &:active {
+    box-shadow: 0 0 10px -2px #2f2f2f inset;
+  }
+}

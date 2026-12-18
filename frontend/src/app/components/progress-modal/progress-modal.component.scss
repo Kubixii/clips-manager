@@ -1,0 +1,18 @@
+.percent {
+  margin-top: 24px;
+}
+
+.progress-bar-wrapper {
+  margin-top: 4px;
+  height: 16px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #84b6e8;
+}
+
+.progress-bar {
+  position: absolute;
+  height: 100%;
+  background-color: #3791ec;
+}

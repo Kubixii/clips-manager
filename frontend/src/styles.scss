@@ -1,0 +1,17 @@
+@use './app/core/directives/button/button.directive.scss' as app-button;
+
+* > {
+  @include app-button.app-button;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  overflow-y: hidden;
+}

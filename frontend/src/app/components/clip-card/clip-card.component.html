@@ -1,0 +1,18 @@
+@let clipData = clip();
+<div class="thumbnail">
+  <img [src]="clipData.thumbnail" [alt]="clipData.filename" />
+</div>
+
+<div class="metadata">
+  <div class="row">
+    <span>{{ clipData.filesize | fileSize }}</span>
+    <span>{{ clipData.length | duration }}</span>
+  </div>
+  <div class="row created-at">
+    <span>{{ clipData.created_at | date: 'yyyy-MM-dd HH:mm:ss' : 'UTC' }}</span>
+  </div>
+</div>
+
+<div class="filename">
+  {{ clipData.filename }}
+</div>
