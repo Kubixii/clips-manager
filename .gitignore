@@ -1,6 +1,7 @@
 backend/clips
 backend/database
 backend/.node_modules
+backend/.env
 frontend/.node_modules
 todo
 clips-manager-2

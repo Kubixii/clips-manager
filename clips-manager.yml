@@ -1,0 +1,33 @@
+services:
+  clips_manager_backend:
+    build:
+      context: ./clips-manager
+      dockerfile: backend/Dockerfile
+    container_name: clips_manager_backend
+    ports:
+      - "7200:5000"
+    volumes:
+      - manager_vol:/app/backend/clips
+    restart: unless-stopped
+    networks:
+      - manager-net
+
+  clips_manager_frontend:
+    build:
+      context: ./clips-manager
+      dockerfile: frontend/Dockerfile
+    container_name: clips_manager_frontend
+    ports:
+      - "7250:80"
+    depends_on:
+      - clips_manager_backend
+    restart: unless-stopped
+    networks:
+      - manager-net
+
+networks:
+  manager-net:
+    driver: bridge
+
+volumes:
+  manager_vol:
